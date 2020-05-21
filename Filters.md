@@ -1,0 +1,87 @@
+The filters are configured by a list which can be extended or reduced as needed. Use the button under the list to add new filters, use the 'x' button on the right side of each filter to delete it or drag the filter rows to reorder the list. Each filter gets a dedicated output assigned which is indicated on the right side of the filter. Via the dropdown box, you can select the filter, some filters have further selection possibilities. The following filters are supported.
+
+![Filter Settings](https://github.com/jensrossbach/node-red-contrib-sony-audio/blob/master/images/filter_settings.png)
+
+> ##### Auto
+> Automatically selects the filter depending on the command (controller node) or notification (receiver node). In case of a controller node, use command suffixes to further configure the filter programmatically.
+>
+> ##### Powered
+> Results in `true` or `false` of the `msg.payload` depending on wether the device is powered on or not. If _Explicit_ is checked, a message is sent only if the result is `true`.
+>
+> ##### Standby
+> Results in `true` or `false` of the `msg.payload` depending on wether the device is in standby mode or not. If _Explicit_ is checked, a message is sent only if the result is `true`.
+>
+> ##### Software Update
+> Results in `true` or `false` of the `msg.payload` depending on wether a software update is available for the device or not. If _Explicit_ is checked, a message is sent only if the result is `true`.
+>
+> ##### Source
+> Extracts the source from the response. The `msg.payload` is an object with the following format:
+> ```javascript
+> {
+>     "scheme":   "string",  // the source's scheme
+>     "resource": "string",  // the source's resource
+>     "port":     "number"   // the port in case of an HDMI source
+> }
+> ```
+> The following combinations are possible:
+>
+> |scheme  |resource|port|
+> |--------|--------|----|
+> |extInput|tv      |    |
+> |extInput|sat-catv|    |
+> |extInput|hdmi    |1..9|
+> |extInput|video   |    |
+> |extInput|sacd-cd |    |
+> |extInput|bd-dvd  |    |
+> |extInput|line    |    |
+> |extInput|btAudio |    |
+> |extInput|game    |    |
+> |extInput|source  |    |
+> |storage |usb1    |    |
+> |dlna    |music   |    |
+> |radio   |fm      |    |
+>
+> ##### Absolute Volume
+> Extracts the absolute volume from the response. Depending on wether a specific or all zones have been requested by the command, the `msg.payload` is either a single attribute or an array. If the volume is not associated with a specific zone, the attribute is a number, otherwise it is an object with the following format:
+> ```javascript
+> {
+>     "volume": "number",  // the absolute volume
+>     "zone":   "number"   // the associated zone
+> }
+> ```
+>
+> ##### Relative Volume
+> Extracts the relative volume from the response. Depending on wether a specific or all zones have been requested by the command, the `msg.payload` is either a single attribute or an array. If the volume is not associated with a specific zone, the attribute is a number, otherwise it is an object with the following format:
+> ```javascript
+> {
+>     "volume": "number",  // the relative volume
+>     "zone":   "number"   // the associated zone
+> }
+> ```
+>
+> ##### Muted
+> Extracts the mute state from the response. Depending on wether a specific or all zones have been requested by the command, the `msg.payload` is either a single attribute or an array. If the mute state is not associated with a specific zone, the attribute is a boolean, otherwise it is an object with the following format:
+> ```javascript
+> {
+>     "muted": "boolean",  // the mute state
+>     "zone":  "number"    // the associated zone
+> }
+> ```
+>
+> ##### Sound Setting
+> Extracts sound settings from the response. Depending on wether a specific or all sound settings have been requested by the command, the `msg.payload` is either a single attribute or an array. The format depends on the type of sound setting as shown below:
+>
+> |Setting     |Format |
+> |------------|-------|
+> |soundField  |string |
+> |voice       |string |
+> |clearAudio  |boolean|
+> |nightMode   |boolean|
+> |footballMode|boolean|
+>
+> For possible values of settings `soundField` and `voice`, please refer to API specification of method [getSoundSettings](https://developer.sony.com/develop/audio-control-api/api-references/api-overview-2#_getsoundsettings_v1_1).
+>
+> ##### Playback Mode
+> Extracts playback mode settings from the response. Depending on wether a specific or all playback mode settings have been requested by the command, the `msg.payload` is either a single attribute or an array. The format is always a string.
+>
+> For possible values of settings `playType`, `repeatType` and `shuffleType`, please refer to API specification of method [getPlaybackModeSettings](https://developer.sony.com/develop/audio-control-api/api-references/api-overview-2#_getplaybackmodesettings_v1_0).
