@@ -78,7 +78,7 @@ Below is a list of supported commands.
 > ##### Scan Forward
 > Scans backward in the currently playing content on a specific zone of the device.
 
-If the filter output ports are enabled, filters for post processing the response from the device can be configured in the last section. See [Filters](#filters-2) chapter for more information on how to setup the filters.
+If the filter output ports are enabled, filters for post processing the response from the device can be configured in the last section. See [Filters](../Filters) page for more information on how to setup the filters.
 
 # Input
 The input message is used to trigger and programmatically configure the controller node. Depending on the provided attributes, either the node's configuration can be overridden or a low-level request can be sent to the Audio Control API.
@@ -163,7 +163,7 @@ The commands _getPowerStatus_, _getSWUpdateInfo_, _getVolumeInfo_ and _setVolume
 |setVolume      |absolute       |Payload contains absolute volume          |
 |setVolume      |relative       |Payload contains relative volume          |
 
-For more details to the input message attributes, please also check the [Filters](#filters-2) chapter further down.
+For more details to the input message attributes, please also check the [Filters](../Filters) page.
 
 ## Low-Level Request
 To send a low-level request to the Audio Control API, i.e. a request which is directly understood by the device, the following attributes according to the Sony Audio Control API specification are required in the input message.
@@ -239,7 +239,7 @@ For more information on how to form a request, please refer to the Sony [Audio C
 The node provides a variable number of output ports depending on the configuration. There is one output port for the raw response as well as a variable number of outputs depending on the filter configuration. Any errors occurring during execution of the node can be handled using a catch node.
 
 ## Filters
-If enabled, the filter output ports provide filtered result data according to the configured filters. The number of filter output ports is determined by the number of filters whereat each filter gets a dedicated output assigned. When there is a response from the device arriving and a filter matches (i.e. it can handle the method of the request), it will process the response and send a message with filtered data on its dedicated output. If multiple filters match the response, there will be multiple output messages sent. The filtered data is contained in the `msg.payload` of the output messages, see [Filters](#filters-2) chapter for a description of the message format.
+If enabled, the filter output ports provide filtered result data according to the configured filters. The number of filter output ports is determined by the number of filters whereat each filter gets a dedicated output assigned. When there is a response from the device arriving and a filter matches (i.e. it can handle the method of the request), it will process the response and send a message with filtered data on its dedicated output. If multiple filters match the response, there will be multiple output messages sent. The filtered data is contained in the `msg.payload` of the output messages, see [Filters](../Filters) page for a description of the message format.
 
 ## Response
 If enabled, the response output port provides the raw / low-level response as sent by the Audio Control API in case the node's operation succeeded. The message has the following format:
