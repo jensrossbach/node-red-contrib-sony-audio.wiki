@@ -1,3 +1,5 @@
+Filters can be used for both controller and receiver node. They filter the output data by certain criteria.
+
 The filters are configured by a list which can be extended or reduced as needed. Use the button under the list to add new filters, use the 'x' button on the right side of each filter to delete it or drag the filter rows to reorder the list. Each filter gets a dedicated output assigned which is indicated on the right side of the filter. Via the dropdown box, you can select the filter, some filters have further selection possibilities. The following filters are supported.
 
 ![Filter Settings](https://github.com/jensrossbach/node-red-contrib-sony-audio/blob/master/images/filter_settings.png)
