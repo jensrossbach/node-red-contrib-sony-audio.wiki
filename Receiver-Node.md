@@ -1,15 +1,15 @@
 Notifies an event from a Sony audio device via the Sony Audio Control API. The node listens for notifications and provides the event data upon reception. The service to listen to can be set via the node's configuration page.
 
-![Receiver Node](https://github.com/jensrossbach/node-red-contrib-sony-audio/blob/master/images/receiver_node.png)
+![Receiver Node](img/receiver_node.png)
 
 # Configuration
 On the configuration page, you can configure various settings of the node. Optionally enter a name to be displayed - if omitted, "receiver: _service_" will be shown as name. Next you must select the Sony audio device to listen to. The following two checkboxes control which outputs will be provided by the node. The _Filters_ checkbox enables or disables the group of filter output ports and the _Event_ checkbox enables or disables the event output port. See chapter [Outputs](#outputs) below for more information.
 
-![General Settings](https://github.com/jensrossbach/node-red-contrib-sony-audio/blob/master/images/receiver_settings1.png)
+![General Settings](img/receiver_settings1.png)
 
 The next dropdown box selects the service to bind to. Depending on the selected service, different checkboxes for the available events appear. Each checkbox allows to subscribe to the corresponding notification.
 
-![Service & Notification Settings](https://github.com/jensrossbach/node-red-contrib-sony-audio/blob/master/images/receiver_settings2.png)
+![Service & Notification Settings](img/receiver_settings2.png)
 
 If the filter output ports are enabled, filters for post processing the notification from the device can be configured in the last section. See [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) chapter for more information on how to setup the filters.
 
