@@ -1,17 +1,17 @@
 Node for controlling a Sony audio device via the Audio Control API. The node sends requests to a Sony audio device and provides the returned result. The details of the request can be set via the node's configuration page. All settings (except the filters) can also be programmatically overridden, see input description below.
 
-![Controller Node](https://github.com/jensrossbach/node-red-contrib-sony-audio/blob/master/images/controller_node.png)
+![Controller Node](img/controller_node.png)
 
 The node also supports a low-level mode for cases where the built-in commands are not sufficient. Via specific attributes (see input description below), any request supported by the Sony Audio Control API can be sent to the device. See Sony <a href="https://developer.sony.com/develop/audio-control-api/api-references/api-overview-2">Audio Control API</a> reference for more details about the API methods and their parameters.
 
 # Configuration
 On the configuration page, you can configure various settings of the node. Optionally enter a name to be displayed - if omitted, "control: _command_" will be shown as name. You have to select the Sony audio device to talk to from the dropdown box (or create a new device configuration if not yet done). The next two checkboxes control which outputs will be provided by the node. The _Filters_ checkbox enables or disables the group of filter output ports and the _Response_ checkbox enables or disables the response output port. See chapter [Outputs](#outputs) below for more information. The checkbox _Enable Override_ controls if the node interprets the `msg.topic` property as alternative to command or low level request overrides (see chapter [Input](#input) for more information).
 
-![General Settings](https://github.com/jensrossbach/node-red-contrib-sony-audio/blob/master/images/controller_settings1.png)
+![General Settings](img/controller_settings1.png)
 
 The following dropdown box selects the command to send to the device including its parameters. Depending on the selected command, different widgets for configuring the command parameters appear.
 
-![Command Settings](https://github.com/jensrossbach/node-red-contrib-sony-audio/blob/master/images/controller_settings2.png)
+![Command Settings](img/controller_settings2.png)
 
 Below is a list of supported commands.
 
