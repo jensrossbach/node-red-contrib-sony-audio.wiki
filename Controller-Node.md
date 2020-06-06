@@ -54,10 +54,10 @@ Below is a list of supported commands.
 > ##### Set Sound Settings
 > Sets (if required multiple) sound settings on the device. In the settings list you can add new rows each representing a sound setting. You can choose the setting from the dropdown box and then depending on the selected setting, either turn the setting on or off, or select the setting's value from a second dropdown box.
 >
-> ##### Get Playback Modes
+> ##### Get Playback Settings
 > Retrieves a specific or all current playback mode settings on the device.
 >
-> ##### Set Playback Modes
+> ##### Set Playback Settings
 > Sets (if required multiple) playback mode settings on the device. In the settings list you can add new rows each representing a playback mode setting. You can choose the mode type from the dropdown box and then select the mode's value from a second dropdown box.
 >
 > ##### Stop
@@ -134,8 +134,8 @@ Only certain combinations are meaningful, see the following table.
 |toggleMute| | | | |X|
 |getSoundSettings| | | |X| |
 |setSoundSettings| | |X| | |
-|getPlaybackModes| | | |X| |
-|setPlaybackModes| | |X| | |
+|getPlaybackSettings| | | |X| |
+|setPlaybackSettings| | |X| | |
 |stop| | | | |X|
 |togglePause| | | | |X|
 |skipPrev| | | | |X|
