@@ -115,7 +115,7 @@ By providing any of the following attributes in the input message, the correspon
 }
 ```
 
-If _Enable Override_ in the _Topic_ section is activated, the command can alternatively be overridden via the `msg.topic` property. This is useful if you want to provide the command via an inject node without using a change node (because the inject node can only set `msg.topic` and `msg.payload`).
+If _Enable Topic Override_ in the _Input_ section is activated, the command can alternatively be overridden via the `msg.topic` property.
 
 Only certain combinations are meaningful, see the following table.
 
@@ -166,7 +166,7 @@ The commands _getPowerStatus_, _getSWUpdateInfo_, _getVolumeInfo_ and _setVolume
 For more details to the input message attributes, please also check the [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) page.
 
 ## Low-Level Request
-To send a low-level request to the Audio Control API, i.e. a request which is directly understood by the device, the following attributes according to the Sony Audio Control API specification are required in the input message.
+To send a low-level request to the Audio Control API, i.e. a request which is directly understood by the device, _Enable Low-Level Override_ in the _Input_ section must be activated and the following attributes according to the Sony Audio Control API specification are required in the input message.
 
 ```javascript
 {
@@ -180,8 +180,9 @@ To send a low-level request to the Audio Control API, i.e. a request which is di
 }
 ```
 
-If _Enable Override_ in the _Topic_ section is activated, the service, method and version can alternatively be overridden via the `msg.topic` property. This is useful if you want to provide the request via an inject node without using a change node (because the inject node can only set `msg.topic`and `msg.payload`). The topic must be provided in the form `service`/`method`/`version`.
+If _Enable Topic Override_ in the _Input_ section is activated, the service, method and version can alternatively be overridden via the `msg.topic` property. The topic must be provided in the form `service`/`method`/`version`.
 
+If you want to chain multiple controller nodes via response message without the need to do low-level requests, you should deactivate _Enable Low-Level Override_ in order to prevent subsequent nodes in the chain from interpreting the low-level information in the response message as low-level request.
 
 For more information on how to form a request, please refer to the Sony [Audio Control API](https://developer.sony.com/develop/audio-control-api/api-references/api-overview-2) reference. There is no need to encapsulate the payload into an array, this is automatically done by the node. For methods that do not have parameters, the `msg.payload` must be set to `null`.
 
