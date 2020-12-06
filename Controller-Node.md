@@ -86,34 +86,20 @@ The input message is used to trigger and programmatically configure the controll
 ## Configuration Overriding
 By providing any of the following attributes in the input message, the corresponding settings from the node configuration are overridden.
 
-```javascript
-{
-    "command": "string",  // overrides selected command
-    "payload":
-    {
-        "source":
-        {
-            "scheme":   "string",  // overrides selected source
-            "resource": "string",  //   -||-
-            "port":     "number"   // overrides port number
-        },
-        "volume":
-        {
-            "absolute": "number",  // overrides volume ('Relative Volume' unchecked)
-            "relative": "number"   // overrides volume ('Relative Volume' checked)
-        },
-        "settings":  // overrides list of sound or playback mode settings
-        [
-            {
-                "target": "string",  // overrides selected type of sound or playback mode setting
-                "value":  "string"   // overrides selected sound or playback mode setting value
-            }
-        ],
-        "target": "string",  // overrides selected sound or playback mode setting to retrieve
-        "zone":   "number"   // overrides zone number (0 correponds to 'All Zones' checked)
-    }
-}
-```
+| Property                       | Type   | Description                                                    |
+|--------------------------------|--------|----------------------------------------------------------------|
+|`msg.command`                   | String | Overrides selected command.                                    |
+|`msg.payload.source.scheme`     | String | Overrides selected source (scheme part).                       |
+|`msg.payload.source.resource`   | String | Overrides selected source (resource part).                     |
+|`msg.payload.source.port`       | Number | Overrides port number.                                         |
+|`msg.payload.source.preset`     | Number | Overrides preset number.                                       |
+|`msg.payload.volume.absolute`   | Number | Overrides volume (_Relative Volume_ unchecked).                |
+|`msg.payload.volume.relative`   | Number | Overrides volume (_Relative Volume_ checked).                  |
+|`msg.payload.settings`          | Array  | Overrides list of sound or playback mode settings.             |
+|`msg.payload.settings[n].target`| String | Overrides selected type of sound or playback mode setting.     |
+|`msg.payload.settings[n].value` | String | Overrides selected sound or playback mode setting value.       |
+|`msg.payload.target`            | String | Overrides selected sound or playback mode setting to retrieve. |
+|`msg.payload.zone`              | Number | Overrides zone number (0 correponds to _All Zones_ checked).   |
 
 If _Enable Topic Override_ in the _Input_ section is activated, the command can alternatively be overridden via the `msg.topic` property.
 
@@ -168,17 +154,12 @@ For more details to the input message attributes, please also check the [Filters
 ## Low-Level Request
 To send a low-level request to the Audio Control API, i.e. a request which is directly understood by the device, _Enable Low-Level Override_ in the _Input_ section must be activated and the following attributes according to the Sony Audio Control API specification are required in the input message.
 
-```javascript
-{
-    "service": "string",  // the API service of the request
-    "method":  "string",  // the API method of the request
-    "version": "string",  // the API version of the request
-    "payload":
-    {
-        ...  // the parameters of the request
-    }
-}
-```
+| Property    | Type   | Description                     |
+|-------------|--------|---------------------------------|
+|`msg.service`| String | The API service of the request. |
+|`msg.method` | String | The API method of the request.  |
+|`msg.version`| String | The API version of the request. |
+|`msg.payload`| Object | The parameters of the request.  |
 
 If _Enable Topic Override_ in the _Input_ section is activated, the service, method and version can alternatively be overridden via the `msg.topic` property. The topic must be provided in the form `service`/`method`/`version`.
 
@@ -187,6 +168,8 @@ If you want to chain multiple controller nodes via response message without the 
 For more information on how to form a request, please refer to the Sony [Audio Control API](https://developer.sony.com/develop/audio-control-api/api-references/api-overview-2) reference. There is no need to encapsulate the payload into an array, this is automatically done by the node. For methods that do not have parameters, the `msg.payload` must be set to `null`.
 
 ## Examples
+The following examples are JSON representations of the complete input message.
+
 ```javascript
 // set absolute volume to 12 on zone 2 (via command)
 {
@@ -245,14 +228,9 @@ If enabled, the filter output ports provide filtered result data according to th
 ## Response
 If enabled, the response output port provides the raw / low-level response as sent by the Audio Control API in case the node's operation succeeded. The message has the following format:
 
-```javascript
-{
-    "service": "string",  // the API service of the request
-    "method":  "string",  // the API method of the request
-    "version": "string",  // the API version of the request
-    "payload":
-    {
-        ...  // the result data of the request
-    }
-}
-```
+| Property    | Type   | Description                     |
+|-------------|--------|---------------------------------|
+|`msg.service`| String | The API service of the request. |
+|`msg.method` | String | The API method of the request.  |
+|`msg.version`| String | The API version of the request. |
+|`msg.payload`| Object | The result data of the request. |
