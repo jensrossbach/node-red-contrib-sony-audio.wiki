@@ -135,14 +135,14 @@ The commands _getPowerStatus_, _getSWUpdateInfo_, _getVolumeInfo_ and _setVolume
 
 |Command        |Suffix         |Description                               |
 |---------------|---------------|------------------------------------------|
-|getPowerStatus |n/a            |Filter for powered status                 |
+|getPowerStatus |_(none)_       |Filter for powered status                 |
 |getPowerStatus |powered        |Filter for powered status                 |
 |getPowerStatus |poweredExplicit|Filter for powered status (explicit)      |
 |getPowerStatus |standby        |Filter for standby status                 |
 |getPowerStatus |standbyExplicit|Filter for standby status (explicit)      |
-|getSWUpdateInfo|n/a            |Filter for software update info           |
+|getSWUpdateInfo|_(none)_       |Filter for software update info           |
 |getSWUpdateInfo|explicit       |Filter for software update info (explicit)|
-|getVolumeInfo  |n/a            |Filter for absolute volume                |
+|getVolumeInfo  |_(none)_       |Filter for absolute volume                |
 |getVolumeInfo  |absolute       |Filter for absolute volume                |
 |getVolumeInfo  |relative       |Filter for relative volume                |
 |getVolumeInfo  |muted          |Filter for mute status                    |
@@ -161,7 +161,7 @@ To send a low-level request to the Audio Control API, i.e. a request which is di
 |`msg.version`| String | The API version of the request. |
 |`msg.payload`| Object | The parameters of the request.  |
 
-If _Enable Topic Override_ in the _Input_ section is activated, the service, method and version can alternatively be overridden via the `msg.topic` property. The topic must be provided in the form `service`/`method`/`version`.
+If _Enable Topic Override_ in the _Input_ section is activated, the service, method and version can alternatively be overridden via the `msg.topic` property. The topic must be provided in the form `service/method/version`.
 
 If you want to chain multiple controller nodes via response message without the need to do low-level requests, you should deactivate _Enable Low-Level Override_ in order to prevent subsequent nodes in the chain from interpreting the low-level information in the response message as low-level request.
 
