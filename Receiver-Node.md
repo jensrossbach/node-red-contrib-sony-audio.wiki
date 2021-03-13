@@ -25,9 +25,9 @@ If enabled, the filter output ports provide filtered result data according to th
 ## Event
 If enabled, the event output port provides the raw / low-level event data as sent by the Audio Control API upon notification. The message has the following format:
 
-| Property    | Type   | Description                   |
-|-------------|--------|-------------------------------|
-|`msg.service`| String | The API service of the event. |
-|`msg.method` | String | The API method of the event.  |
-|`msg.version`| String | The API version of the event. |
-|`msg.payload`| Object | The event data.               |
+| Property    | Type   | Description                  |
+|-------------|--------|------------------------------|
+|`msg.service`| String | The API service of the event |
+|`msg.method` | String | The API method of the event  |
+|`msg.version`| String | The API version of the event |
+|`msg.payload`| Object | The event data               |
