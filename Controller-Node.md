@@ -92,20 +92,20 @@ The input message is used to trigger and programmatically configure the controll
 ## Configuration Overriding
 By providing any of the following attributes in the input message, the corresponding settings from the node configuration are overridden.
 
-| Property                       | Type   | Description                                                        |
-|--------------------------------|--------|--------------------------------------------------------------------|
-|`msg.command`                   | String | Overrides selected command                                         |
-|`msg.payload.source.scheme`     | String | Overrides selected source (scheme part)                            |
-|`msg.payload.source.resource`   | String | Overrides selected source (resource part)                          |
-|`msg.payload.source.port`       | Number | Overrides port number                                              |
-|`msg.payload.source.preset`     | Number | Overrides preset number                                            |
-|`msg.payload.volume.absolute`   | Number | Overrides volume (_Relative Volume_ unchecked)                     |
-|`msg.payload.volume.relative`   | Number | Overrides volume (_Relative Volume_ checked)                       |
-|`msg.payload.settings`          | Array  | Overrides list of sound, speaker or playback mode settings         |
-|`msg.payload.settings[n].target`| String | Overrides selected type of sound, speaker or playback mode setting |
-|`msg.payload.settings[n].value` | String | Overrides selected sound or playback mode setting value            |
-|`msg.payload.target`            | String | Overrides selected sound or playback mode setting to retrieve      |
-|`msg.payload.zone`              | Number | Overrides zone number (0 correponds to _All Zones_ checked)        |
+| Property                       | Type           | Description                                                            |
+|--------------------------------|----------------|------------------------------------------------------------------------|
+|`msg.command`                   | String         | Overrides selected command                                             |
+|`msg.payload.source.scheme`     | String         | Overrides selected source (scheme part)                                |
+|`msg.payload.source.resource`   | String         | Overrides selected source (resource part)                              |
+|`msg.payload.source.port`       | Number         | Overrides port number                                                  |
+|`msg.payload.source.preset`     | Number         | Overrides preset number                                                |
+|`msg.payload.volume.absolute`   | Number         | Overrides volume (_Relative Volume_ unchecked)                         |
+|`msg.payload.volume.relative`   | Number         | Overrides volume (_Relative Volume_ checked)                           |
+|`msg.payload.settings`          | Array          | Overrides list of sound, speaker or playback mode settings             |
+|`msg.payload.settings[n].target`| String         | Overrides selected type of sound, speaker or playback mode setting     |
+|`msg.payload.settings[n].value` | String, Number | Overrides selected sound, speaker or playback mode setting value       |
+|`msg.payload.target`            | String         | Overrides selected sound, speaker or playback mode setting to retrieve |
+|`msg.payload.zone`              | Number         | Overrides zone number (0 correponds to _All Zones_ checked)            |
 
 If _Enable Topic Override_ in the _Input_ section is activated, the command can alternatively be overridden via the `msg.topic` property.
 
