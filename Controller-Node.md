@@ -22,10 +22,16 @@ Below is a list of supported commands.
 > Switches on power of the device.
 >
 > ##### Power OFF
-> Switches off power of the device (device goes into standby mode).
+> Switches off power of the device (depending on the device, this means either turning off power completely or going into standby mode).
+>
+> ##### Standby
+> Transitions the device into standby mode (not supported by all devices).
 >
 > ##### Get SW-Update Information
 > Retrieves information if a firmware update is available for the device.
+>
+> ##### Reconnect
+> Tries to reconnect to the device after a connection loss. This applies to the permanent connection to the device for receiving events and only has an effect if there is at least one receiver node running which lost the connection to the device.
 >
 > ##### Get Source
 > Retrieves the currently active audio source on a specific zone of the device.
@@ -92,20 +98,20 @@ The input message is used to trigger and programmatically configure the controll
 ## Configuration Overriding
 By providing any of the following attributes in the input message, the corresponding settings from the node configuration are overridden.
 
-| Property                       | Type           | Description                                                            |
-|--------------------------------|----------------|------------------------------------------------------------------------|
-|`msg.command`                   | String         | Overrides selected command                                             |
-|`msg.payload.source.scheme`     | String         | Overrides selected source (scheme part)                                |
-|`msg.payload.source.resource`   | String         | Overrides selected source (resource part)                              |
-|`msg.payload.source.port`       | Number         | Overrides port number                                                  |
-|`msg.payload.source.preset`     | Number         | Overrides preset number                                                |
-|`msg.payload.volume.absolute`   | Number         | Overrides volume (_Relative Volume_ unchecked)                         |
-|`msg.payload.volume.relative`   | Number         | Overrides volume (_Relative Volume_ checked)                           |
-|`msg.payload.settings`          | Array          | Overrides list of sound, speaker or playback mode settings             |
-|`msg.payload.settings[n].target`| String         | Overrides selected type of sound, speaker or playback mode setting     |
-|`msg.payload.settings[n].value` | String, Number | Overrides selected sound, speaker or playback mode setting value       |
-|`msg.payload.target`            | String         | Overrides selected sound, speaker or playback mode setting to retrieve |
-|`msg.payload.zone`              | Number         | Overrides zone number (0 correponds to _All Zones_ checked)            |
+| Property                       | Type                    | Description                                                            |
+|--------------------------------|-------------------------|------------------------------------------------------------------------|
+|`msg.command`                   | String                  | Overrides selected command                                             |
+|`msg.payload.source.scheme`     | String                  | Overrides selected source (scheme part)                                |
+|`msg.payload.source.resource`   | String                  | Overrides selected source (resource part)                              |
+|`msg.payload.source.port`       | Number                  | Overrides port number                                                  |
+|`msg.payload.source.preset`     | Number                  | Overrides preset number                                                |
+|`msg.payload.volume.absolute`   | Number                  | Overrides volume (_Relative Volume_ unchecked)                         |
+|`msg.payload.volume.relative`   | Number                  | Overrides volume (_Relative Volume_ checked)                           |
+|`msg.payload.settings`          | Array                   | Overrides list of sound, speaker or playback mode settings             |
+|`msg.payload.settings[n].target`| String                  | Overrides selected type of sound, speaker or playback mode setting     |
+|`msg.payload.settings[n].value` | String, Number, Boolean | Overrides selected sound, speaker or playback mode setting value       |
+|`msg.payload.target`            | String                  | Overrides selected sound, speaker or playback mode setting to retrieve |
+|`msg.payload.zone`              | Number                  | Overrides zone number (0 correponds to _All Zones_ checked)            |
 
 If _Enable Topic Override_ in the _Input_ section is activated, the command can alternatively be overridden via the `msg.topic` property.
 
@@ -116,26 +122,27 @@ Only certain combinations are meaningful, see the following table.
 |getPowerStatus| | | | | |
 |powerOn| | | | | |
 |powerOff| | | | | |
+|standBy| | | | | |
 |getSWUpdateInfo| | | | | |
-|getSource| | | | |X|
-|setSource|X| | | |X|
-|getVolumeInfo| | | | |X|
-|setVolume| |X| | |X|
-|mute| | | | |X|
-|unmute| | | | |X|
-|toggleMute| | | | |X|
-|getSoundSettings| | | |X| |
-|setSoundSettings| | |X| | |
-|getSpeakerSettings| | | |X| |
-|setSpeakerSettings| | |X| | |
-|getPlaybackSettings| | | |X| |
-|setPlaybackSettings| | |X| | |
-|stop| | | | |X|
-|togglePause| | | | |X|
-|skipPrev| | | | |X|
-|skipNext| | | | |X|
-|scanBackward| | | | |X|
-|scanForward| | | | |X|
+|getSource| | | | |✔|
+|setSource|✔| | | |✔|
+|getVolumeInfo| | | | |✔|
+|setVolume| |✔| | |✔|
+|mute| | | | |✔|
+|unmute| | | | |✔|
+|toggleMute| | | | |✔|
+|getSoundSettings| | | |✔| |
+|setSoundSettings| | |✔| | |
+|getSpeakerSettings| | | |✔| |
+|setSpeakerSettings| | |✔| | |
+|getPlaybackSettings| | | |✔| |
+|setPlaybackSettings| | |✔| | |
+|stop| | | | |✔|
+|togglePause| | | | |✔|
+|skipPrev| | | | |✔|
+|skipNext| | | | |✔|
+|scanBackward| | | | |✔|
+|scanForward| | | | |✔|
 
 The command _setVolume_ supports a simple alternative to specify the target volume by providing the volume in form of a payload of type 'number'. Use the command suffix (see below) in this case to tell the node if the volume is absolute or relative.
 
