@@ -3,7 +3,18 @@ Notifies an event from a Sony audio device via the Sony Audio Control API. The n
 ![Receiver Node](img/receiver_node.png)
 
 # Configuration
-On the configuration page, you can configure various settings of the node. Optionally enter a name to be displayed - if omitted, "receiver: _service_" will be shown as name. Next you must select the Sony audio device to listen to. The following two checkboxes control which outputs will be provided by the node. The _Filters_ checkbox enables or disables the group of filter output ports and the _Event_ checkbox enables or disables the event output port. See chapter [Outputs](#outputs) below for more information.
+On the configuration page, you can configure various settings of the node. Optionally enter a name to be displayed - if omitted, "receiver: _service_" will be shown as name. Next you must select the Sony audio device to listen to.
+
+In the topic field, you can enter a topic which will be included in the output messages. If left blank, no topic will be added to the output messages. The topic can contain placeholders in the form `{{placeholder}}` to insert variable content. The following placeholders are supported:
+
+| Placeholder | Description                              |
+|-------------|------------------------------------------|
+| `host`      | The host name / IP address of the device |
+| `service`   | The API service name                     |
+| `method`    | The API method name                      |
+| `version`   | The API version number                   |
+
+The following two checkboxes control which outputs will be provided by the node. The _Filters_ checkbox enables or disables the group of filter output ports and the _Event_ checkbox enables or disables the event output port. See chapter [Outputs](#outputs) below for more information.
 
 ![General Settings](img/receiver_settings1.png)
 
@@ -20,14 +31,17 @@ The node has no input ports.
 The node provides a variable number of output ports depending on the configuration. There is one output port for the raw event data as well as a variable number of outputs depending on the filter configuration. Any errors occurring in the node can be handled using a catch node.
 
 ## Filters
-If enabled, the filter output ports provide filtered result data according to the configured filters. The number of filter output ports is determined by the number of filters whereat each filter gets a dedicated output assigned. When there is an event from the device arriving and a filter matches (i.e. it can handle the method of the notification), it will process the event and send a message with filtered data on its dedicated output. If multiple filters match the event, there will be multiple output messages sent. The filtered data is contained in the `msg.payload` of the output messages, see [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) chapter for a description of the message format.
+If enabled, the filter output ports provide filtered result data according to the configured filters. The number of filter output ports is determined by the number of filters whereat each filter gets a dedicated output assigned. When there is an event from the device arriving and a filter matches (i.e. it can handle the method of the notification), it will process the event and send a message with filtered data on its dedicated output. If multiple filters match the event, there will be multiple output messages sent.
+
+The filtered data is contained in the `msg.payload` of the output messages, see [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) chapter for a description of the message format. If a topic has been specified in the configuration, the output messages contain a `msg.topic` property with placeholders being substituted by dynamic content.
 
 ## Event
 If enabled, the event output port provides the raw / low-level event data as sent by the Audio Control API upon notification. The message has the following format:
 
-| Property    | Type   | Description                  |
-|-------------|--------|------------------------------|
-|`msg.service`| String | The API service of the event |
-|`msg.method` | String | The API method of the event  |
-|`msg.version`| String | The API version of the event |
-|`msg.payload`| Object | The event data               |
+| Property    | Type   | Description                      |
+|-------------|--------|----------------------------------|
+|`msg.topic`  | String | The topic from the configuration |
+|`msg.service`| String | The API service name             |
+|`msg.method` | String | The API method name              |
+|`msg.version`| String | The API version number           |
+|`msg.payload`| Object | The event data                   |

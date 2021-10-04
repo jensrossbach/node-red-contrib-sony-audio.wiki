@@ -5,7 +5,19 @@ Node for controlling a Sony audio device via the Audio Control API. The node sen
 The node also supports a low-level mode for cases where the built-in commands are not sufficient. Via specific attributes (see input description below), any request supported by the Sony Audio Control API can be sent to the device. See Sony <a href="https://developer.sony.com/develop/audio-control-api/api-references/api-overview-2">Audio Control API</a> reference for more details about the API methods and their parameters.
 
 # Configuration
-On the configuration page, you can configure various settings of the node. Optionally enter a name to be displayed - if omitted, "control: _command_" will be shown as name. You have to select the Sony audio device to talk to from the dropdown box (or create a new device configuration if not yet done). The next two checkboxes control which outputs will be provided by the node. The _Filters_ checkbox enables or disables the group of filter output ports and the _Response_ checkbox enables or disables the response output port. See chapter [Outputs](#outputs) below for more information. The checkbox _Enable Override_ controls if the node interprets the `msg.topic` property as alternative to command or low level request overrides (see chapter [Input](#input) for more information).
+On the configuration page, you can configure various settings of the node. Optionally enter a name to be displayed - if omitted, "control: _command_" will be shown as name. You have to select the Sony audio device to talk to from the dropdown box (or create a new device configuration if not yet done).
+
+In the topic field, you can enter a topic which will be included in the output messages. If left blank, any topic existing in the input message is passed through to the output messages. The topic can contain placeholders in the form `{{placeholder}}` to insert variable content. The following placeholders are supported:
+
+| Placeholder | Description                              |
+|-------------|------------------------------------------|
+| `host`      | The host name / IP address of the device |
+| `service`   | The API service name                     |
+| `method`    | The API method name                      |
+| `version`   | The API version number                   |
+| `command`   | The command of the request               |
+
+The next two checkboxes control which outputs will be provided by the node. The _Filters_ checkbox enables or disables the group of filter output ports and the _Response_ checkbox enables or disables the response output port. See chapter [Outputs](#outputs) below for more information. The checkbox _Treat topic as command / request type_ controls if the node interprets the `msg.topic` property as alternative to command or low level request type overrides (see chapter [Input](#input) for more information).
 
 ![General Settings](img/controller_settings1.png)
 
@@ -113,7 +125,7 @@ By providing any of the following attributes in the input message, the correspon
 |`msg.payload.target`            | String                  | Overrides selected sound, speaker or playback mode setting to retrieve |
 |`msg.payload.zone`              | Number                  | Overrides zone number (0 correponds to _All Zones_ checked)            |
 
-If _Enable Topic Override_ in the _Input_ section is activated, the command can alternatively be overridden via the `msg.topic` property.
+If _Treat topic as command / request type_ in the _Input_ section is activated, the command can alternatively be overridden via the `msg.topic` property.
 
 Only certain combinations are meaningful, see the following table.
 
@@ -167,18 +179,18 @@ The commands _getPowerStatus_, _getSWUpdateInfo_, _getVolumeInfo_ and _setVolume
 For more details to the input message attributes, please also check the [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) page.
 
 ## Low-Level Request
-To send a low-level request to the Audio Control API, i.e. a request which is directly understood by the device, _Enable Low-Level Override_ in the _Input_ section must be activated and the following attributes according to the Sony Audio Control API specification are required in the input message.
+To send a low-level request to the Audio Control API, i.e. a request which is directly understood by the device, _Enable low-level override_ in the _Input_ section must be activated and the following attributes according to the Sony Audio Control API specification are required in the input message.
 
 | Property    | Type   | Description                    |
 |-------------|--------|--------------------------------|
-|`msg.service`| String | The API service of the request |
-|`msg.method` | String | The API method of the request  |
-|`msg.version`| String | The API version of the request |
+|`msg.service`| String | The API service name           |
+|`msg.method` | String | The API method name            |
+|`msg.version`| String | The API version number         |
 |`msg.payload`| Object | The parameters of the request  |
 
-If _Enable Topic Override_ in the _Input_ section is activated, the service, method and version can alternatively be overridden via the `msg.topic` property. The topic must be provided in the form `service/method/version`.
+If _Treat topic as command / request type_ in the _Input_ section is activated, the type of the low-level request can alternatively be overridden via the `msg.topic` property. The topic must be provided in the form "`service`/`method`/`version`".
 
-If you want to chain multiple controller nodes via response message without the need to do low-level requests, you should deactivate _Enable Low-Level Override_ in order to prevent subsequent nodes in the chain from interpreting the low-level information in the response message as low-level request.
+If you want to chain multiple controller nodes via response message without the need to do low-level requests, you should deactivate _Enable low-level override_ in order to prevent subsequent nodes in the chain from interpreting the low-level information in the response message as low-level request.
 
 For more information on how to form a request, please refer to the Sony [Audio Control API](https://developer.sony.com/develop/audio-control-api/api-references/api-overview-2) reference. There is no need to encapsulate the payload into an array, this is automatically done by the node. For methods that do not have parameters, the `msg.payload` must be set to `null`.
 
@@ -238,14 +250,17 @@ The following examples are JSON representations of the complete input message.
 The node provides a variable number of output ports depending on the configuration. There is one output port for the raw response as well as a variable number of outputs depending on the filter configuration. Any errors occurring during execution of the node can be handled using a catch node.
 
 ## Filters
-If enabled, the filter output ports provide filtered result data according to the configured filters. The number of filter output ports is determined by the number of filters whereat each filter gets a dedicated output assigned. When there is a response from the device arriving and a filter matches (i.e. it can handle the method of the request), it will process the response and send a message with filtered data on its dedicated output. If multiple filters match the response, there will be multiple output messages sent. The filtered data is contained in the `msg.payload` of the output messages, see [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) page for a description of the message format.
+If enabled, the filter output ports provide filtered result data according to the configured filters. The number of filter output ports is determined by the number of filters whereat each filter gets a dedicated output assigned. When there is a response from the device arriving and a filter matches (i.e. it can handle the method of the request), it will process the response and send a message with filtered data on its dedicated output. If multiple filters match the response, there will be multiple output messages sent.
+
+The filtered data is contained in the `msg.payload` of the output messages, see [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) page for a description of the message format. If the input message contains a `msg.topic` property or a topic has been specified in the configuration, the output messages contain a `msg.topic` property with placeholders being substituted by dynamic content.
 
 ## Response
 If enabled, the response output port provides the raw / low-level response as sent by the Audio Control API in case the node's operation succeeded. The message has the following format:
 
-| Property    | Type   | Description                    |
-|-------------|--------|--------------------------------|
-|`msg.service`| String | The API service of the request |
-|`msg.method` | String | The API method of the request  |
-|`msg.version`| String | The API version of the request |
-|`msg.payload`| Object | The result data of the request |
+| Property    | Type   | Description                                                |
+|-------------|--------|------------------------------------------------------------|
+|`msg.topic`  | String | The topic from the input message or from the configuration |
+|`msg.service`| String | The API service name                                       |
+|`msg.method` | String | The API method name                                        |
+|`msg.version`| String | The API version number                                     |
+|`msg.payload`| Object | The result data of the request                             |
