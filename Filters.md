@@ -128,14 +128,14 @@ Using context variables and message properties for expressions enables you to de
 
 Within the JSONata expression, you can access all fields of the raw data coming from the Sony audio device.
 
-| Property| Type   | Description                                                           |
-|---------|--------|-----------------------------------------------------------------------|
-|`service`| String | The API service name                                                  |
-|`method` | String | The API method name                                                   |
-|`version`| String | The API version number                                                |
-|`payload`| Object | The data of the response (controller node) or event (receiver node)|
+| Property| Type   | Description                                                                                 |
+|---------|--------|---------------------------------------------------------------------------------------------|
+|`service`| String | The API service name                                                                        |
+|`method` | String | The API method name                                                                         |
+|`version`| String | The API version number                                                                      |
+|`payload`| Object | The result data of the response (controller node) / parameters of the event (receiver node) |
 
-Please note that although the Audio Control API sends the response/event data encapsulated in an array, this is not the case for the `payload` property as the node automatically decapsulates the data. For reponses/events that do not contain data, `payload` is `null`.
+Please note that although the Audio Control API sends the result data / parameters encapsulated in an array, this is not the case for the `payload` property as the node automatically decapsulates that information. For reponses/events that do not contain result data / parameters, `payload` is `null`.
 
 Additionally the host name / IP address of the device can be accessed through the expression variable `$host`. Whatever result the expression evaluates to is stored as `msg.payload` of the filtered output message. In order to prevent sending an output message (e.g., in case the filter doesn't match), the expression must evaluate to either `undefined` or `null`.
 

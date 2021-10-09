@@ -218,6 +218,6 @@ If enabled, the response output port provides the raw / low-level response as se
 | `msg.service` | String | The API service name                                       |
 | `msg.method`  | String | The API method name                                        |
 | `msg.version` | String | The API version number                                     |
-| `msg.payload` | Object | The result data of the request                             |
+| `msg.payload` | Object | The result data of the response                            |
 
-Please note that although the Audio Control API sends the result encapsulated in an array, this is not the case for the `msg.payload` property as the node automatically decapsulates the result. For reponses that do not contain result data, `msg.payload` is `null`.
+Please note that although the Audio Control API sends the result data encapsulated in an array, this is not the case for the `msg.payload` property as the node automatically decapsulates that information. For reponses that do not contain result data, `msg.payload` is `null`.

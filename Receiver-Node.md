@@ -35,7 +35,7 @@ The node provides a variable number of output ports depending on the configurati
 ## Filters
 If enabled, the filter output ports provide filtered result data according to the configured filters. The number of filter output ports is determined by the number of filters whereat each filter gets a dedicated output assigned. When there is an event from the device arriving and a filter matches (i.e. it can handle the method of the notification), it will process the event and send a message with filtered data on its dedicated output. If multiple filters match the event, there will be multiple output messages sent.
 
-The filtered data is contained in the `msg.payload` of the output messages, see [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) chapter for a description of the message format. If a topic has been specified in the configuration, the output messages contain a `msg.topic` property with placeholders being substituted by dynamic content.
+The filtered data is contained in the `msg.payload` property of the output messages, see [Filters](https://github.com/jensrossbach/node-red-contrib-sony-audio/wiki/Filters) chapter for a description of the message format. If a topic has been specified in the configuration, the output messages contain a `msg.topic` property with placeholders being substituted by dynamic content.
 
 ## Event
 If enabled, the event output port provides the raw / low-level event data as sent by the Audio Control API upon notification. The message has the following format:
@@ -46,6 +46,6 @@ If enabled, the event output port provides the raw / low-level event data as sen
 | `msg.service` | String | The API service name             |
 | `msg.method`  | String | The API method name              |
 | `msg.version` | String | The API version number           |
-| `msg.payload` | Object | The event data                   |
+| `msg.payload` | Object | The parameters of the event      |
 
-Please note that although the Audio Control API sends the event data encapsulated in an array, this is not the case for the `msg.payload` property as the node automatically decapsulates the event data. For reponses that do not contain event data, `msg.payload` is `null`.
+Please note that although the Audio Control API sends the parameters encapsulated in an array, this is not the case for the `msg.payload` property as the node automatically decapsulates that information. For events that do not contain parameters, `msg.payload` is `null`.
