@@ -9,6 +9,8 @@ In the topic field, you can enter a topic which will be included in the output m
 
 | Placeholder | Description                              |
 |-------------|------------------------------------------|
+| `device`    | The name of the device node              |
+| `receiver`  | The name of this node                    |
 | `host`      | The host name / IP address of the device |
 | `service`   | The API service name                     |
 | `method`    | The API method name                      |
@@ -38,10 +40,12 @@ The filtered data is contained in the `msg.payload` of the output messages, see 
 ## Event
 If enabled, the event output port provides the raw / low-level event data as sent by the Audio Control API upon notification. The message has the following format:
 
-| Property    | Type   | Description                      |
-|-------------|--------|----------------------------------|
-|`msg.topic`  | String | The topic from the configuration |
-|`msg.service`| String | The API service name             |
-|`msg.method` | String | The API method name              |
-|`msg.version`| String | The API version number           |
-|`msg.payload`| Object | The event data                   |
+| Property      | Type   | Description                      |
+|---------------|--------|----------------------------------|
+| `msg.topic`   | String | The topic from the configuration |
+| `msg.service` | String | The API service name             |
+| `msg.method`  | String | The API method name              |
+| `msg.version` | String | The API version number           |
+| `msg.payload` | Object | The event data                   |
+
+Please note that although the Audio Control API sends the event data encapsulated in an array, this is not the case for the `msg.payload` property as the node automatically decapsulates the event data. For reponses that do not contain event data, `msg.payload` is `null`.
