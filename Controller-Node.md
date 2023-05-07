@@ -33,7 +33,7 @@ Below is a list of supported commands. The override column lists the commands as
 |----|----|----|
 |Get Power Status|getPowerStatus|Retrieves the current power status of the device.|
 |Power ON|powerOn|Switches on power of the device.|
-|Power OFF|powerOff|Switches off power of the device (depending on the device, this means either turning off power completely or going into standby mode).|
+|Power OFF|powerOff|Switches off power of the device (depending on the device and its configuration, this means either turning off power completely or going into standby mode).|
 |Standby|standBy|Transitions the device into standby mode (not supported by all devices).|
 |Get SW-Update Information|getSWUpdateInfo|Retrieves information if a firmware update is available for the device.|
 |Reconnect|reconnect|Tries to reconnect to the device after a connection loss. This applies to the permanent connection to the device for receiving events and only has an effect if there is at least one receiver node running which lost the connection to the device.|
