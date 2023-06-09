@@ -1,3 +1,6 @@
+> **⚠️ Note**<br>
+> You are currently viewing the documentation for version 1.x of Node-RED Sony Audio. If you are looking for the documentation of the latest release, please look [here](https://github.com/jensrossbach/node-red-sony-audio/wiki).
+
 The configuration node stores the network address of your Sony audio device. You have to specify a host name (or IP address) and the port (by default, port 10000 is used). Alternatively you can start a device discovery to search for Sony audio devices in the local network. Press the refresh button on the right side of the discovery dropdown box to start or repeat device discovery. After devices have been found, their IP address, port and friendly name can be taken over into the configuration by selecting an appropriate entry in the dropdown box.
 
 ![Device Settings](img/device_settings1.png)

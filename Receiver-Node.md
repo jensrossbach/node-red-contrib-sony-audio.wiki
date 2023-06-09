@@ -1,3 +1,6 @@
+> **⚠️ Note**<br>
+> You are currently viewing the documentation for version 1.x of Node-RED Sony Audio. If you are looking for the documentation of the latest release, please look [here](https://github.com/jensrossbach/node-red-sony-audio/wiki).
+
 Notifies an event from a Sony audio device via the Sony Audio Control API. The node listens for notifications and provides the event data upon reception. The service to listen to can be set via the node's configuration page.
 
 ![Receiver Node](img/receiver_node.png)
